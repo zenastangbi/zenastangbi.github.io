@@ -1,5 +1,8 @@
 {
   "name": "Zhengtao Liu",
+  "brand": "Zenas",
+  "chinese_name": "刘正韬",
+  "online_nickname": "Tangbi (糖比)",
   "portrait": {"src": "assets/portrait.webp", "alt": "Portrait of Zhengtao Liu", "width": 960, "height": 1440},
   "role": "PhD student",
   "university": "University of Science and Technology of China",
@@ -17,7 +20,10 @@
     "My research interests broadly lie in multimodal learning and video understanding. I am particularly interested in how models perceive, represent, and reason about a continuously evolving visual world, and how past observations can inform present understanding.",
     "During my master's studies, I worked on digital predistortion (DPD) for wireless communication systems through industry-sponsored research projects."
   ],
-  "beyond_research": "Outside of research, I enjoy music and literature. I am a fan of [KAMITSUBAKI STUDIO](https://kamitsubaki.jp/), particularly [ASU (明透)](https://kamitsubaki.jp/artist/asu/) and [Isekaijoucho (ヰ世界情緒)](https://kamitsubaki.jp/artist/isekaijoucho/). Their music often accompanies my late-night research sessions.",
+  "beyond_research": [
+    "I also go by {brand} and use {online_nickname} as my online nickname, hence my GitHub handle, [{handle}]({github}).",
+    "Outside of research, I enjoy music and literature. I am a fan of [KAMITSUBAKI STUDIO](https://kamitsubaki.jp/), particularly [ASU](https://kamitsubaki.jp/artist/asu/) (明透) and [Isekaijoucho](https://kamitsubaki.jp/artist/isekaijoucho/) (ヰ世界情緒)."
+  ],
   "interests": [
     {"name": "Multimodal Reasoning", "description": "Investigating how models integrate heterogeneous evidence and perform reasoning across visual and linguistic modalities."},
     {"name": "Streaming Video Understanding", "description": "Developing models that continuously interpret dynamic visual environments from sequential observations."},

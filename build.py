@@ -71,6 +71,9 @@ def build():
     portrait = data["portrait"]
     header = handle if name == "TODO" else name
     bio = data["bio"]
+    beyond = [paragraph.format(brand=data["brand"], online_nickname=data["online_nickname"],
+                               handle=handle, github=github) for paragraph in data["beyond_research"]]
+    beyond_html = "".join(f"<p>{linked_text(paragraph)}</p>" for paragraph in beyond)
     biography = "".join(f'<p class="bio">{linked_text(p)}</p>' for p in bio)
     orcid = data["orcid"]
     orcid_id = orcid.rsplit("/", 1)[-1]
@@ -100,9 +103,9 @@ def build():
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/theme.js" defer></script>
 </head>
-<body>
+<body id="top">
   <a class="skip" href="#main">Skip to content</a>
-  <header><div class="bar wrap"><a class="brand" href="#about">{h(header)}</a>
+  <header><div class="bar wrap"><a class="brand" href="#top">{h(data["brand"])}</a>
     <nav aria-label="Sections">{nav_html}</nav>
     <button id="theme" hidden type="button" aria-label="Dark mode" aria-pressed="false">Dark mode</button>
   </div></header>
@@ -111,6 +114,7 @@ def build():
       <section id="about" aria-labelledby="about-label">
         <h2 class="label" id="about-label">About Me</h2>
         <h1>{h(name) if name != "TODO" else h(handle)}</h1>
+        <p class="chinese-name" lang="zh-CN">{h(data["chinese_name"])}</p>
         {'<p class="missing">Name · TODO</p>' if name == "TODO" else ''}
         {biography}
       </section>
@@ -129,7 +133,7 @@ def build():
         <dt>GitHub</dt><dd>{link(github, "@"+handle)}</dd>
         <dt>ORCID</dt><dd>{link(orcid, orcid_id)}</dd></dl></section>
     </div>
-    <section id="beyond"><h2>Beyond Research</h2><p>{linked_text(data["beyond_research"])}</p></section>
+    <section id="beyond"><h2>Beyond Research</h2>{beyond_html}</section>
   </main>
 </body></html>
 """
@@ -150,7 +154,7 @@ def build():
                  for key, label in (("paper", "Paper"), ("code", "Code"), ("project", "Project Page"))]
         lines.extend([" · ".join(links), ""])
     lines.extend(["## Contact", "", f'- [GitHub]({github})',
-                  f'- Email: {email or "TODO"}', "", "## Beyond Research", "", data["beyond_research"], ""])
+                  f'- Email: {email or "TODO"}', "", "## Beyond Research", "", "\n\n".join(beyond), ""])
     (ROOT / "PROFILE-README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
