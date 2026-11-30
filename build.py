@@ -57,6 +57,7 @@ def build():
         github = "https://github.com/" + github.lstrip("@")
     handle = github.rstrip("/").rsplit("/", 1)[-1]
     name = data.get("name") or "TODO"
+    portrait = data["portrait"]
     header = handle if name == "TODO" else name
     interests = "".join(
         f'<li><h3>{h(topic["name"])}</h3><p>{h(topic["description"])}</p></li>'
@@ -99,11 +100,13 @@ def build():
         <p class="role">{h(data["role"])}<br><span>{h(data["university"])}</span></p>
         <p class="bio">{h(data["bio"])}</p>
       </section>
+      <img class="portrait" src="{h(portrait['src'])}" alt="{h(portrait['alt'])}"
+           width="{h(portrait['width'])}" height="{h(portrait['height'])}" fetchpriority="high">
+    </div>
       <section id="research" aria-labelledby="interests-label">
         <h2 class="label" id="interests-label">Research Interests</h2>
         <ul class="interests">{interests}</ul>
       </section>
-    </div>
     <section id="publications" class="publications"><h2>Publications</h2>{papers}</section>
     <div class="closing">
       <section id="education"><h2>Education</h2><p>{h(data["university"])}</p>

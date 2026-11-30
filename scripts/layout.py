@@ -48,10 +48,10 @@ def test_viewport(browser, url, width, height, scheme, screenshots):
             link.click()
             expect(page).to_have_url(url + "#" + target)
             expect(page.locator("#" + target)).to_be_visible()
-        for image in page.locator(".teaser img").all():
+        for image in page.locator("main img").all():
             image.scroll_into_view_if_needed()
             expect(image).to_have_js_property("complete", True)
-            assert image.evaluate("img => img.naturalWidth > 0"), "Unreadable publication teaser"
+            assert image.evaluate("img => img.naturalWidth > 0"), "Unreadable site image"
         for details in page.locator(".publication details").all():
             details.locator("summary").click()
             expect(details).to_have_js_property("open", True)

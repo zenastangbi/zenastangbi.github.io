@@ -1,5 +1,6 @@
 {
   "name": "Zhengtao Liu",
+  "portrait": {"src": "assets/portrait.webp", "alt": "Portrait of Zhengtao Liu", "width": 960, "height": 1440},
   "role": "PhD student",
   "university": "University of Science and Technology of China",
   "github": "https://github.com/zenastangbi",
