@@ -43,8 +43,16 @@ h1 { font: 500 clamp(3.2rem, 6.4vw, 5.4rem)/1.08 var(--serif); letter-spacing: -
 .role { font-size: 1.15rem; line-height: 1.55; font-weight: 600; }
 .role span { color: var(--secondary); font-weight: 400; }
 .bio { margin-top: 1.4rem; max-width: 47ch; font-size: 1.1rem; }
-.chinese-name { color: var(--secondary); font-size: 1.15rem;
-  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; }
+@font-face {
+  font-family: "Noto Serif SC Name";
+  src: url("fonts/noto-serif-sc-medium-name.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+5218, U+6B63, U+97EC;
+}
+.chinese-name { color: var(--secondary); font: 500 1.875rem/1.35 "Noto Serif SC Name", serif;
+  letter-spacing: .15em; }
 #research { border-top: 1px solid var(--line); padding-block: 2rem; }
 .interests { list-style: none; padding: 0; margin: 1.15rem 0 0; display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
