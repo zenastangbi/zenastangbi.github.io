@@ -1,0 +1,32 @@
+{
+  "name": "Zhengtao Liu",
+  "role": "PhD student",
+  "university": "University of Science and Technology of China",
+  "github": "https://github.com/zenastangbi",
+  "email": "lzt3421@mail.ustc.edu.cn",
+  "education": [
+    {"date": "2026 – present", "program": "Doctoral studies", "department": ""},
+    {"date": "Entered 2024", "program": "Master’s studies in Electronic Science and Technology", "department": "Department of Electronic Engineering and Information Science"},
+    {"date": "Entered 2020", "program": "Undergraduate studies", "department": "School of the Gifted Young"}
+  ],
+  "bio": "I study how models connect language to what happens in a video. One question motivates my work: when an earlier event changes which objects match a description, how can a model recognize the right objects as new frames arrive?",
+  "interests": [
+    {"name": "Reasoning Video Segmentation", "description": "Identifying and outlining the objects that satisfy a natural-language query, even when the answer depends on an earlier event."},
+    {"name": "Streaming Video Understanding", "description": "Keeping track of what matters as frames arrive, using only the evidence available at each moment."},
+    {"name": "Multimodal Reasoning", "description": "Connecting visual evidence with language to reason about objects, actions, and their relationships over time."}
+  ],
+  "publications": [
+    {
+      "title": "Sekai: Incremental Event Memory for Generalized Reasoning Video Segmentation",
+      "authors": ["Zhengtao Liu", "Jinrong Xu", "Shiu-Hong Kao", "Huixin Sun", "Yicong Li"],
+      "summary": "A description can refer to different objects over the course of a video. Sekai records events relevant to the query and uses that memory to segment the objects that currently qualify. The paper introduces Isekai to test this ability; the public repository includes inference code, example annotations, and evaluation scripts.",
+      "venue": "arXiv preprint",
+      "year": 2026,
+      "paper": "https://arxiv.org/abs/2611.06685",
+      "code": "https://github.com/zenastangbi/Sekai",
+      "project": null,
+      "teaser": "assets/sekai.png",
+      "teaser_alt": "Sekai architecture showing how event memory guides the locator and segmentor as video frames arrive."
+    }
+  ]
+}
