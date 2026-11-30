@@ -18,13 +18,12 @@ jobs:
         run: python3 build.py
       - name: Check site links
         run: python3 scripts/check.py --external
-      - name: Install browser for layout checks
+      - name: Install browser test driver
         run: |
           python3 -m venv "$RUNNER_TEMP/browser"
           "$RUNNER_TEMP/browser/bin/pip" install playwright==1.56.0
-          "$RUNNER_TEMP/browser/bin/python" -m playwright install --with-deps chromium
       - name: Verify responsive layout and themes
-        run: '"$RUNNER_TEMP/browser/bin/python" scripts/layout.py'
+        run: '"$RUNNER_TEMP/browser/bin/python" scripts/layout.py --executable "$(command -v google-chrome)"'
       - name: Package verified site
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
