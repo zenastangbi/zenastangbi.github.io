@@ -13,21 +13,21 @@
     {"date": "Entered 2020", "program": "Undergraduate studies", "department": "School of the Gifted Young"}
   ],
   "bio": [
-    "I’m a Ph.D. student in the Department of Electronic Engineering and Information Science at the University of Science and Technology of China (USTC), advised by [Prof. Yicong Li](https://yl3800.github.io/). I also earned my bachelor’s and master’s degrees at USTC.",
-    "My research focuses on multimodal learning and video understanding. I study how models make sense of video as it unfolds. In reasoning video segmentation, a phrase like “the person who opened the door” can refer to someone long after the door has closed. I’m interested in how a model connects those words to what it saw earlier and picks out the right person in the current frame.",
-    "During my master’s studies, I worked on digital predistortion (DPD) for wireless communication systems through industry-sponsored projects."
+    "I am a Ph.D. student in the Department of Electronic Engineering and Information Science at the University of Science and Technology of China (USTC), advised by [Prof. Yicong Li](https://yl3800.github.io/). I received both my bachelor's and master's degrees from USTC.",
+    "My research interests broadly lie in multimodal learning and video understanding. I am particularly interested in how models perceive, represent, and reason about a continuously evolving visual world, and how past observations can inform present understanding.",
+    "During my master's studies, I worked on digital predistortion (DPD) for wireless communication systems through industry-sponsored research projects."
   ],
-  "beyond_research": "I’m a fan of [KAMITSUBAKI STUDIO](https://kamitsubaki.jp/). When I’m working late, there’s a good chance I’m listening to [ASU (明透)](https://kamitsubaki.jp/artist/asu/) or [Isekaijoucho (ヰ世界情緒)](https://kamitsubaki.jp/artist/isekaijoucho/).",
+  "beyond_research": "Outside of research, I enjoy music and literature. I am a fan of [KAMITSUBAKI STUDIO](https://kamitsubaki.jp/), particularly [ASU (明透)](https://kamitsubaki.jp/artist/asu/) and [Isekaijoucho (ヰ世界情緒)](https://kamitsubaki.jp/artist/isekaijoucho/). Their music often accompanies my late-night research sessions.",
   "interests": [
-    {"name": "Reasoning Video Segmentation", "description": "Identifying and outlining the objects that satisfy a natural-language query, even when the answer depends on an earlier event."},
-    {"name": "Streaming Video Understanding", "description": "Keeping track of what matters as frames arrive, using only the evidence available at each moment."},
-    {"name": "Multimodal Reasoning", "description": "Connecting visual evidence with language to reason about objects, actions, and their relationships over time."}
+    {"name": "Multimodal Reasoning", "description": "Investigating how models integrate heterogeneous evidence and perform reasoning across visual and linguistic modalities."},
+    {"name": "Streaming Video Understanding", "description": "Developing models that continuously interpret dynamic visual environments from sequential observations."},
+    {"name": "Visual Representation and Memory", "description": "Exploring representations and memory mechanisms that support persistent visual understanding and long-term reasoning."}
   ],
   "publications": [
     {
       "title": "Sekai: Incremental Event Memory for Generalized Reasoning Video Segmentation",
       "authors": ["Zhengtao Liu", "Jinrong Xu", "Shiu-Hong Kao", "Huixin Sun", "Yicong Li"],
-      "summary": "A description can refer to different objects over the course of a video. Sekai records events relevant to the query and uses that memory to segment the objects that currently qualify. The paper introduces Isekai to test this ability; the public repository includes inference code, example annotations, and evaluation scripts.",
+      "summary": "We introduce Generalized Reasoning Video Segmentation (GRVS), a task that requires reasoning about temporally evolving sets of target instances. We propose Sekai, a framework based on incremental event memory, and introduce Isekai, a benchmark designed to evaluate temporal reasoning and dynamic target membership.",
       "venue": "arXiv preprint",
       "year": 2026,
       "paper": "https://arxiv.org/abs/2611.06685",
