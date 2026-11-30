@@ -43,7 +43,7 @@ def test_viewport(browser, url, width, height, scheme, screenshots):
                 if response.status >= 400 else None)
         page.goto(url, wait_until="networkidle")
         expect(page.locator("html")).to_have_attribute("data-theme", scheme)
-        for target in ("about", "research", "publications", "education", "contact"):
+        for target in ("about", "research", "publications", "education", "contact", "beyond"):
             link = page.locator(f'nav a[href="#{target}"]')
             link.click()
             expect(page).to_have_url(url + "#" + target)

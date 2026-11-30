@@ -1,6 +1,7 @@
 """Build the academic homepage and the companion GitHub profile from shared data."""
 
 import json
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -21,6 +22,16 @@ def link(url, label):
     if urlsplit(url).scheme != "https":
         raise ValueError(f"Expected a public HTTPS link for {label}")
     return f'<a href="{h(url)}">{h(label)}</a>'
+
+
+def linked_text(text):
+    """Render the inline Markdown links shared with the profile README."""
+    parts = []
+    start = 0
+    for match in re.finditer(r"\[([^\]]+)\]\((https://[^\s)]+)\)", text):
+        parts.extend((h(text[start:match.start()]), link(match[2], match[1])))
+        start = match.end()
+    return "".join(parts) + h(text[start:])
 
 
 def publication(item, name):
@@ -59,6 +70,10 @@ def build():
     name = data.get("name") or "TODO"
     portrait = data["portrait"]
     header = handle if name == "TODO" else name
+    bio = data["bio"]
+    biography = "".join(f'<p class="bio">{linked_text(p)}</p>' for p in bio)
+    orcid = data["orcid"]
+    orcid_id = orcid.rsplit("/", 1)[-1]
     interests = "".join(
         f'<li><h3>{h(topic["name"])}</h3><p>{h(topic["description"])}</p></li>'
         for topic in data["interests"]
@@ -73,14 +88,14 @@ def build():
     email_html = (f'<a href="mailto:{h(email)}">{h(email)}</a>'
                   if email and email != "TODO" else '<span class="missing">TODO</span>')
     nav = (("about", "About Me"), ("research", "Research Interests"), ("publications", "Publications"),
-           ("education", "Education"), ("contact", "Contact"))
+           ("education", "Education"), ("contact", "Contact"), ("beyond", "Beyond Research"))
     nav_html = "".join(f'<a href="#{section}">{label}</a>' for section, label in nav)
     page = f"""<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="{h(data["bio"])}">
+  <meta name="description" content="{h(header)} · {h(data['role'])} at the {h(data['university'])}.">
   <title>{h(header)} · Academic Homepage</title>
   <link rel="stylesheet" href="assets/styles.css">
   <script src="assets/theme.js" defer></script>
@@ -97,8 +112,7 @@ def build():
         <h2 class="label" id="about-label">About Me</h2>
         <h1>{h(name) if name != "TODO" else h(handle)}</h1>
         {'<p class="missing">Name · TODO</p>' if name == "TODO" else ''}
-        <p class="role">{h(data["role"])}<br><span>{h(data["university"])}</span></p>
-        <p class="bio">{h(data["bio"])}</p>
+        {biography}
       </section>
       <img class="portrait" src="{h(portrait['src'])}" alt="{h(portrait['alt'])}"
            width="{h(portrait['width'])}" height="{h(portrait['height'])}" fetchpriority="high">
@@ -112,8 +126,10 @@ def build():
       <section id="education"><h2>Education</h2><p>{h(data["university"])}</p>
         <ul class="education-list">{education}</ul></section>
       <section id="contact"><h2>Contact</h2><dl><dt>Email</dt><dd>{email_html}</dd>
-        <dt>GitHub</dt><dd>{link(github, "@"+handle)}</dd></dl></section>
+        <dt>GitHub</dt><dd>{link(github, "@"+handle)}</dd>
+        <dt>ORCID</dt><dd>{link(orcid, orcid_id)}</dd></dl></section>
     </div>
+    <section id="beyond"><h2>Beyond Research</h2><p>{linked_text(data["beyond_research"])}</p></section>
   </main>
 </body></html>
 """
@@ -121,7 +137,7 @@ def build():
     shutil.copytree(ROOT / "assets", OUTPUT / "assets", dirs_exist_ok=True)
     (OUTPUT / "index.html").write_text(page, encoding="utf-8")
     (OUTPUT / ".nojekyll").touch()
-    lines = [f"# {header}", "", f'{data["role"]} at {data["university"]}.', "", data["bio"], "",
+    lines = [f"# {header}", "", f'[Academic homepage]({data["homepage"]}) · [ORCID]({orcid})', "", "\n\n".join(bio), "",
              "## Research interests", ""]
     if name == "TODO":
         lines[2:2] = ["Name · TODO", ""]
@@ -134,7 +150,7 @@ def build():
                  for key, label in (("paper", "Paper"), ("code", "Code"), ("project", "Project Page"))]
         lines.extend([" · ".join(links), ""])
     lines.extend(["## Contact", "", f'- [GitHub]({github})',
-                  f'- Email: {email or "TODO"}', ""])
+                  f'- Email: {email or "TODO"}', "", "## Beyond Research", "", data["beyond_research"], ""])
     (ROOT / "PROFILE-README.md").write_text("\n".join(lines), encoding="utf-8")
 
 
