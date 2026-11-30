@@ -1,8 +1,12 @@
 # Zhengtao Liu
 
-PhD student at University of Science and Technology of China.
+[Academic homepage](https://zenastangbi.github.io/) · [ORCID](https://orcid.org/0009-0000-6364-758X)
 
-I study how models connect language to what happens in a video. One question motivates my work: when an earlier event changes which objects match a description, how can a model recognize the right objects as new frames arrive?
+I’m a Ph.D. student in the Department of Electronic Engineering and Information Science at the University of Science and Technology of China (USTC), advised by [Prof. Yicong Li](https://yl3800.github.io/). I also earned my bachelor’s and master’s degrees at USTC.
+
+My research focuses on multimodal learning and video understanding. I study how models make sense of video as it unfolds. In reasoning video segmentation, a phrase like “the person who opened the door” can refer to someone long after the door has closed. I’m interested in how a model connects those words to what it saw earlier and picks out the right person in the current frame.
+
+During my master’s studies, I worked on digital predistortion (DPD) for wireless communication systems through industry-sponsored projects.
 
 ## Research interests
 
@@ -26,3 +30,7 @@ A description can refer to different objects over the course of a video. Sekai r
 
 - [GitHub](https://github.com/zenastangbi)
 - Email: lzt3421@mail.ustc.edu.cn
+
+## Beyond Research
+
+I’m a fan of [KAMITSUBAKI STUDIO](https://kamitsubaki.jp/). When I’m working late, there’s a good chance I’m listening to [ASU (明透)](https://kamitsubaki.jp/artist/asu/) or [Isekaijoucho (ヰ世界情緒)](https://kamitsubaki.jp/artist/isekaijoucho/).

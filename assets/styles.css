@@ -74,6 +74,8 @@ details p { margin-top: .55rem; }
 .closing h3 { margin-block: .3rem; font-size: 1.1rem; }
 .education-list { list-style: none; padding: 0; }
 .education-list li { margin-block: 1.25rem; }
+#beyond { border-top: 1px solid var(--line); padding-block: 2.5rem; }
+#beyond p { margin-top: 1rem; max-width: 68ch; }
 dl { display: grid; grid-template-columns: max-content 1fr; gap: .35rem 1.25rem; }
 dt { font-weight: 600; } dd { margin: 0; overflow-wrap: anywhere; }
 section { scroll-margin-top: 1rem; }
