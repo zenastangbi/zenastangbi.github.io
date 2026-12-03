@@ -11,14 +11,13 @@
   "orcid": "https://orcid.org/0009-0000-6364-758X",
   "email": "lzt3421@mail.ustc.edu.cn",
   "education": [
-    {"date": "2026 – present", "program": "Doctoral studies", "department": ""},
-    {"date": "Entered 2024", "program": "Master’s studies in Electronic Science and Technology", "department": "Department of Electronic Engineering and Information Science"},
-    {"date": "Entered 2020", "program": "Undergraduate studies", "department": "School of the Gifted Young"}
+    {"date": "2026~", "program": "Doctoral studies", "department": ""},
+    {"date": "2024~2026", "program": "Master’s studies in Electronic Science and Technology", "department": "Department of Electronic Engineering and Information Science"},
+    {"date": "2020~2024", "program": "Undergraduate studies", "department": "School of the Gifted Young"}
   ],
   "bio": [
-    "I am a Ph.D. student in the Department of Electronic Engineering and Information Science at the University of Science and Technology of China (USTC), advised by [Prof. Yicong Li](https://yl3800.github.io/). I received both my bachelor's and master's degrees from USTC.",
-    "My research interests broadly lie in multimodal learning and video understanding. I am particularly interested in how models perceive, represent, and reason about a continuously evolving visual world, and how past observations can inform present understanding.",
-    "During my master's studies, I worked on digital predistortion (DPD) for wireless communication systems through industry-sponsored research projects."
+    "I am a Ph.D. student in the Department of Electronic Engineering and Information Science at the University of Science and Technology of China (USTC), advised by [Prof. Yicong Li](https://yl3800.github.io/). I received both my bachelor's and master's degrees from USTC. Before my Ph.D., I worked on digital predistortion (DPD) for wireless communications.",
+    "My research interests lie in computer vision and multimodal learning, with a current focus on video understanding."
   ],
   "beyond_research": [
     "I also go by {brand} and use {online_nickname} as my online nickname, hence my GitHub handle, [{handle}]({github}).",
